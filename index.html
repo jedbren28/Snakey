@@ -1,100 +1,110 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-<title>SNAKEY X V6 3D</title>
+<title>SNAKEY X V7 PRO</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial;background:radial-gradient(circle at top,#244d24,#050f05);color:#fff;text-align:center;padding:12px;min-height:100vh}
-h1{margin:6px 0;font-size:34px;letter-spacing:2px;text-shadow:0 4px 0 #1a4d00,0 0 22px #7CFC00}h1 span{color:#7CFC00}
-.sub{font-size:12px;color:#bbb}
-canvas{background:#122612;border:5px solid #7CFC00;border-radius:18px;max-width:100%;touch-action:none;cursor:crosshair;box-shadow:0 18px 0 #0a200a,0 25px 35px rgba(0,0,0,.7),0 0 30px rgba(124,252,0,.35)}
-.score{font-size:18px;font-weight:800;margin:10px 0}.stage{color:#7CFC00;font-weight:800}
-.btn{padding:13px 20px;border:0;border-radius:12px;font-weight:900;margin:4px;cursor:pointer}.play{background:linear-gradient(#a6ff4d,#5ec900);box-shadow:0 5px 0 #3a7a00}.shop{background:#fff;box-shadow:0 5px 0 #aaa}
+*{box-sizing:border-box}body{margin:0;font-family:Arial;background:radial-gradient(circle at top,#1a3a2a,#030a03);color:#fff;text-align:center;padding:10px;min-height:100vh}
+.top{display:flex;justify-content:space-between;max-width:380px;margin:0 auto;align-items:center}
+h1{margin:4px 0;font-size:36px;letter-spacing:3px;text-shadow:0 4px 0 #143300,0 0 25px #7CFC00}h1 span{color:#7CFC00}
+.badge{background:#222;border:1px solid #444;padding:6px 10px;border-radius:20px;font-size:11px;font-weight:800}
+.sub{font-size:11px;color:#aaa}
+.hud{display:flex;gap:8px;max-width:380px;margin:8px auto}
+.card{flex:1;background:linear-gradient(180deg,#1e1e1e,#101010);border:1px solid #333;border-radius:14px;padding:8px 4px;box-shadow:0 6px 0 #000}.card b{font-size:18px}.card small{color:#aaa;font-size:10px}
+canvas{background:#122612;border:5px solid #7CFC00;border-radius:20px;max-width:100%;touch-action:none;cursor:crosshair;box-shadow:0 20px 0 #0a200a,0 30px 40px rgba(0,0,0,.8),0 0 35px rgba(124,252,0,.4)}
+.stage{color:#7CFC00;font-weight:900;margin:6px 0}
+.btn{padding:14px 22px;border:0;border-radius:14px;font-weight:900;margin:4px;cursor:pointer;font-size:15px}.play{background:linear-gradient(#c8ff70,#5ec900);box-shadow:0 6px 0 #2f5e00}.shop{background:#fff;box-shadow:0 6px 0 #999}
+.soundBtn{background:#222;color:#fff;border:1px solid #444;border-radius:20px;padding:8px 12px;font-weight:800;cursor:pointer}
 select{padding:10px;border-radius:10px;font-weight:800;background:#222;color:#fff;border:0;margin:6px}
-.ctrl button{border:0;border-radius:14px;background:linear-gradient(#333,#111);color:#fff;margin:4px;cursor:pointer;box-shadow:0 5px 0 #000}
-.dpad button{width:64px;height:64px;font-size:24px}
-.nokia{background:#1a1a1a;border-radius:18px;padding:12px;max-width:220px;margin:10px auto;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;box-shadow:0 8px 0 #000}
-.nokia button{height:48px;font-size:18px;font-weight:800;background:#333}.nokia button.active{background:linear-gradient(#a6ff4d,#5ec900);color:#111}
-.turnBtn{width:115px;height:82px;font-size:18px;font-weight:900}.turnBtn.l{background:linear-gradient(#ffb347,#f97316)}.turnBtn.r{background:linear-gradient(#7dd3fc,#0284c7)}
-.joyWrap{width:140px;height:140px;background:radial-gradient(circle,#333,#111);border-radius:50%;margin:12px auto;position:relative;touch-action:none;box-shadow:inset 0 8px 15px #000}.joyKnob{width:60px;height:60px;background:radial-gradient(circle at 35% 30%,#d9ffb0,#7CFC00 55%,#3a7a00);border-radius:50%;position:absolute;left:40px;top:40px;box-shadow:0 6px 10px rgba(0,0,0,.6)}
-.shopBox{display:none;background:#111;border:1px solid #333;border-radius:12px;padding:12px;max-width:420px;margin:12px auto;text-align:left}.skin{display:flex;justify-content:space-between;padding:10px;border-bottom:1px solid #222}
-.progress{height:12px;background:#222;border-radius:10px;overflow:hidden;margin:8px auto;max-width:360px}.progress div{height:100%;background:linear-gradient(90deg,#7CFC00,#facc15);width:0%}
-.hint{font-size:12px;color:#9f9;margin-top:6px}
+.ctrl button{border:0;border-radius:16px;background:linear-gradient(#333,#111);color:#fff;margin:4px;cursor:pointer;box-shadow:0 6px 0 #000}
+.dpad button{width:66px;height:66px;font-size:24px}
+.nokia{background:#1a1a1a;border-radius:18px;padding:12px;max-width:220px;margin:10px auto;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;box-shadow:0 8px 0 #000}.nokia button{height:48px;font-size:18px;font-weight:800;background:#333}.nokia button.active{background:linear-gradient(#a6ff4d,#5ec900);color:#111}
+.turnBtn{width:118px;height:84px;font-size:18px;font-weight:900}.turnBtn.l{background:linear-gradient(#ffb347,#f97316)}.turnBtn.r{background:linear-gradient(#7dd3fc,#0284c7)}
+.joyWrap{width:140px;height:140px;background:radial-gradient(circle,#333,#111);border-radius:50%;margin:12px auto;position:relative;touch-action:none;box-shadow:inset 0 8px 15px #000}.joyKnob{width:60px;height:60px;background:radial-gradient(circle at 35% 30%,#d9ffb0,#7CFC00 55%,#3a7a00);border-radius:50%;position:absolute;left:40px;top:40px}
+.shopBox{display:none;background:#111;border:1px solid #333;border-radius:14px;padding:12px;max-width:420px;margin:12px auto;text-align:left}.skin{display:flex;justify-content:space-between;padding:10px;border-bottom:1px solid #222}
+.progress{height:12px;background:#222;border-radius:10px;overflow:hidden;margin:8px auto;max-width:380px}.progress div{height:100%;background:linear-gradient(90deg,#7CFC00,#facc15,#ff4444);width:0%;transition:.3s}
+.hint{font-size:11px;color:#9f9;margin-top:6px}
 </style>
 </head>
 <body>
+<div class="top"><div class="badge">🔥 V7 PRO</div><div class="badge" id="musicBadge">🎵 MUSIC: OFF</div></div>
 <h1>SNAKEY <span>X</span></h1>
-<div class="sub">V6 3D • Mouse + Keyboard + Nokia 7 & 3</div>
-<div class="score">🍎 <span id="score">0</span> &nbsp; 🏆 <span id="best">0</span> &nbsp; 🪙 <span id="coins">0</span></div>
+<div class="sub">PRO 3D • Sound + Intense Music • Die = Back to Stage 1</div>
+<div class="hud"><div class="card">🍎<br><b id="score">0</b><br><small>SCORE</small></div><div class="card">🏆<br><b id="best">0</b><br><small>BEST</small></div><div class="card">🪙<br><b id="coins">0</b><br><small>COINS</small></div></div>
 <div class="stage" id="stageText">STAGE 1 - GARDEN 🌱</div>
 <div class="progress"><div id="prog"></div></div>
 <div id="nextText" style="font-size:12px;color:#aaa">Need 50 pts to Stage 2</div>
 <canvas id="game" width="360" height="360"></canvas>
-<div class="hint">💻 Laptop: Arrow / WASD / Mouse galaw lang &nbsp;|&nbsp; 📱 Nokia: 7 = Left, 3 = Right</div>
-<div>🎮 Controller: <select onchange="changeCtrl(this.value)">
-<option value="buttons">Buttons ⬆️⬇️⬅️➡️</option>
-<option value="mouse">Mouse 🖱️ - Pang Computer</option>
-<option value="keyboard">Keyboard ⌨️ - Arrow / WASD</option>
-<option value="swipe">Swipe 👆 - Pang Phone</option>
-<option value="joystick">Joystick 🕹️</option>
-<option value="nokia">Nokia Keypad 📱 2-4-6-8</option>
-<option value="turn">Nokia 2-Button - 7 & 3 lang!</option>
-</select></div>
+<div class="hint">💻 Laptop: Arrow / WASD / Mouse | 📱 Nokia: 7 = Left, 3 = Right</div>
+<div>🎮 <select onchange="changeCtrl(this.value)"><option value="buttons">Buttons ⬆️⬇️⬅️➡️</option><option value="mouse">Mouse 🖱️</option><option value="keyboard">Keyboard ⌨️</option><option value="swipe">Swipe 👆</option><option value="joystick">Joystick 🕹️</option><option value="nokia">Nokia Keypad 📱 2-4-6-8</option><option value="turn">Nokia 2-Button - 7 & 3!</option></select>
+<button class="soundBtn" id="sndBtn" onclick="toggleSound()">🔊 SOUND: ON</button></div>
 <button class="btn play" onclick="startGame()">▶ PLAY</button>
 <button class="btn shop" onclick="toggleShop()">🎮 CHARACTERS</button>
 
 <div id="ctrl-buttons" class="ctrl dpad"><div><button onclick="setDir(0,-1)">⬆️</button></div><div><button onclick="setDir(-1,0)">⬅️</button><button onclick="setDir(0,1)">⬇️</button><button onclick="setDir(1,0)">➡️</button></div></div>
-<div id="ctrl-mouse" class="ctrl" style="display:none;color:#aaa">🖱️ Igalaw mo mouse mo sa board, susundan ni Snakey!<br>Mouse taas = taas, mouse kanan = kanan</div>
-<div id="ctrl-keyboard" class="ctrl" style="display:none;color:#aaa">⌨️ Arrow Keys o W A S D<br>W=Taas A=Kaliwa S=Baba D=Kanan<br>7=Turn Left, 3=Turn Right</div>
+<div id="ctrl-mouse" class="ctrl" style="display:none;color:#aaa">🖱️ Galaw mo mouse, susundan ka!</div>
+<div id="ctrl-keyboard" class="ctrl" style="display:none;color:#aaa">⌨️ Arrow / WASD / 7 & 3</div>
 <div id="ctrl-swipe" class="ctrl" style="display:none;color:#aaa">👆 Swipe sa board!</div>
 <div id="ctrl-joystick" class="ctrl" style="display:none"><div class="joyWrap" id="joyWrap"><div class="joyKnob" id="joyKnob"></div></div></div>
-<div id="ctrl-nokia" class="ctrl" style="display:none"><div class="nokia"><button disabled>1</button><button class="active" onclick="setDir(0,-1)">2 ⬆️</button><button class="active" onclick="turnRight()">3 ↷</button><button class="active" onclick="setDir(-1,0)">4 ⬅️</button><button disabled>5</button><button class="active" onclick="setDir(1,0)">6 ➡️</button><button class="active" onclick="turnLeft()">7 ↶</button><button class="active" onclick="setDir(0,1)">8 ⬇️</button><button disabled>9</button></div><div style="font-size:12px;color:#aaa">2-4-6-8 galaw, 7 liko kaliwa, 3 liko kanan</div></div>
-<div id="ctrl-turn" class="ctrl" style="display:none"><button class="turnBtn l" onclick="turnLeft()">7 ↶<br>TURN LEFT</button><button class="turnBtn r" onclick="turnRight()">3 ↷<br>TURN RIGHT</button><div style="font-size:12px;color:#aaa">Tulad ng dati sa Nokia, 7 at 3 lang!</div></div>
+<div id="ctrl-nokia" class="ctrl" style="display:none"><div class="nokia"><button disabled>1</button><button class="active" onclick="setDir(0,-1)">2 ⬆️</button><button class="active" onclick="turnRight()">3 ↷</button><button class="active" onclick="setDir(-1,0)">4 ⬅️</button><button disabled>5</button><button class="active" onclick="setDir(1,0)">6 ➡️</button><button class="active" onclick="turnLeft()">7 ↶</button><button class="active" onclick="setDir(0,1)">8 ⬇️</button><button disabled>9</button></div></div>
+<div id="ctrl-turn" class="ctrl" style="display:none"><button class="turnBtn l" onclick="turnLeft()">7 ↶<br>LEFT</button><button class="turnBtn r" onclick="turnRight()">3 ↷<br>RIGHT</button></div>
 
 <div id="shop" class="shopBox"><h3>Choose Snakey</h3><div id="skins"></div></div>
 <script>
+// ===== SOUND ENGINE =====
+let AC=null,soundOn=true,musicTimer=null,musicStep=0;
+function ac(){if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC}
+function beep(freq,dur,type='square',vol=0.12,slide=0){if(!soundOn)return;try{let a=ac(),o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(freq,a.currentTime);if(slide)o.frequency.exponentialRampToValueAtTime(slide,a.currentTime+dur);g.gain.setValueAtTime(vol,a.currentTime);g.gain.exponentialRampToValueAtTime(0.001,a.currentTime+dur);o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+dur)}catch(e){}}
+function sfxEat(){beep(600,0.08,'square',0.15,200);setTimeout(()=>beep(900,0.07,'square',0.12,300),60);setTimeout(()=>beep(1200,0.06,'triangle',0.1),110)}
+function sfxClick(){beep(800,0.05,'square',0.08)}
+function sfxTurn(){beep(400,0.06,'sine',0.07,700)}
+function sfxUnlock(){[523,659,784,1046].forEach((f,i)=>setTimeout(()=>beep(f,0.18,'square',0.12),i*110))}
+function sfxOver(){beep(300,0.4,'sawtooth',0.15,80);setTimeout(()=>beep(200,0.4,'sawtooth',0.12,50),180)}
+function toggleSound(){soundOn=!soundOn;document.getElementById('sndBtn').textContent=soundOn?'🔊 SOUND: ON':'🔇 SOUND: OFF';if(!soundOn)stopMusic();else if(playing)startMusic()}
+// MUSIC - intensity by stage: tempo + bass
+function startMusic(){stopMusic();let bpm=[110,125,140,155,170,185,200,220][Math.min(stage,7)];let interval=60000/bpm/2;musicStep=0;document.getElementById('musicBadge').textContent='🎵 MUSIC: STAGE '+(stage+1)+' • '+bpm+' BPM';
+musicTimer=setInterval(()=>{if(!soundOn||!playing)return;musicStep++;
+let base=[110,131,165,196,220,196,165,131][musicStep%8];
+// bass - mas mabigat pag mataas stage
+beep(base,0.15,'triangle',0.08+stage*0.01);
+// lead - pa-intense
+if(musicStep%2===0)beep(base*2,0.12,'square',0.04+stage*0.008);
+if(stage>=4&&musicStep%4===0)beep(base*3,0.1,'sawtooth',0.05);
+if(stage>=6&&musicStep%8===0)beep(880,0.2,'square',0.07);
+},interval)}
+function stopMusic(){if(musicTimer)clearInterval(musicTimer);musicTimer=null;document.getElementById('musicBadge').textContent='🎵 MUSIC: OFF'}
+// ===== GAME =====
 const c=document.getElementById('game'),x=c.getContext('2d'),B=20,N=18;
 let snake,food,dir,nextDir,score=0,coins=+localStorage.getItem('snakey_coins')||0,best=+localStorage.getItem('snakey_best')||0,iv=null,skinId='classic',stage=0,playing=false,mode='buttons',t=0,mouse={x:300,y:180};
 const skins=[{id:'classic',name:'Classic',color:'#7CFC00',dark:'#2f6b00',light:'#e2ffb8',desc:'FREE',need:0},{id:'blue',name:'Blue',color:'#38bdf8',dark:'#075985',light:'#e0f2fe',desc:'Best 100',need:100},{id:'fire',name:'Fire',color:'#f97316',dark:'#7c2d12',light:'#ffedd5',desc:'Best 300',need:300},{id:'pink',name:'Pink',color:'#f472b6',dark:'#831843',light:'#fce7f3',desc:'Best 500',need:500},{id:'gold',name:'Gold 👑',color:'#facc15',dark:'#713f12',light:'#fef9c3',desc:'500 Coins',needCoins:500},{id:'galaxy',name:'Galaxy ✨',color:'#a78bfa',dark:'#4c1d95',light:'#ede9fe',desc:'1000 Coins',needCoins:1000},{id:'dragon',name:'Dragon 🐉',color:'#ef4444',dark:'#450a0a',light:'#fee2e2',desc:'PREMIUM ₱149',premium:1,price:149},{id:'diamond',name:'Diamond 💎',color:'#e0f2fe',dark:'#0369a1',light:'#ffffff',desc:'PREMIUM ₱199',premium:1,price:199}];
 const stages=[{name:'GARDEN 🌱',a:'#1d4a1d',b:'#143314',speed:175,need:0},{name:'DESERT 🏜️',a:'#5a4214',b:'#42300d',speed:155,need:50},{name:'NIGHT CITY 🌃',a:'#1e1e4a',b:'#12122e',speed:140,need:100},{name:'ICE ❄️',a:'#164a5e',b:'#0e3342',speed:128,need:150},{name:'LAVA 🌋',a:'#4a1414',b:'#300d0d',speed:116,need:200},{name:'SPACE 🚀',a:'#12123a',b:'#08081c',speed:106,need:250},{name:'CANDY 🍬',a:'#4a164a',b:'#300e30',speed:96,need:300},{name:'BOSS 👑',a:'#262626',b:'#141414',speed:86,need:350}];
 function reset(){snake=[{x:8,y:9},{x:7,y:9},{x:6,y:9},{x:5,y:9}];dir={x:1,y:0};nextDir=dir;food={x:13,y:9};score=0;stage=0}
-function changeCtrl(v){mode=v;['buttons','mouse','keyboard','swipe','joystick','nokia','turn'].forEach(m=>document.getElementById('ctrl-'+m).style.display=m===v?'block':'none')}
+function changeCtrl(v){mode=v;sfxClick();['buttons','mouse','keyboard','swipe','joystick','nokia','turn'].forEach(m=>document.getElementById('ctrl-'+m).style.display=m===v?'block':'none')}
 const scoreEl=document.getElementById('score'),bestEl=document.getElementById('best'),coinsEl=document.getElementById('coins'),stageText=document.getElementById('stageText'),nextText=document.getElementById('nextText'),prog=document.getElementById('prog'),skinsEl=document.getElementById('skins'),shop=document.getElementById('shop');
 function ui(){scoreEl.textContent=score;bestEl.textContent=best;coinsEl.textContent=coins;stageText.textContent='STAGE '+(stage+1)+' - '+stages[stage].name;let n=stages[stage+1];nextText.textContent=n?('Need '+n.need+' pts to Stage '+(stage+2)):'BOSS ENDLESS!';prog.style.width=n?Math.min(100,(score-stages[stage].need)/(n.need-stages[stage].need)*100)+'%':'100%'}
 function shopRender(){skinsEl.innerHTML=skins.map(s=>`<div class="skin"><div><b style="color:${s.color}">● ${s.name}</b><br><small>${s.desc}</small></div><button class="btn play" onclick="pick('${s.id}')">${skinId===s.id?'✓':s.premium?'BUY ₱'+s.price:'SELECT'}</button></div>`).join('')}
-function pick(id){let s=skins.find(a=>a.id===id);if(s.premium)return alert('Premium coming soon');if(s.need&&best<s.need)return alert('Need Best '+s.need);if(s.needCoins&&coins<s.needCoins)return alert('Need coins');skinId=id;shopRender();draw()}
-function toggleShop(){shop.style.display=shop.style.display==='block'?'none':'block';shopRender()}
-function setDir(a,b){if(!playing)return;if(a===-dir.x&&b===-dir.y)return;nextDir={x:a,y:b}}
-function turnLeft(){if(!playing)return;nextDir=dir.x===1?{x:0,y:-1}:dir.x===-1?{x:0,y:1}:dir.y===1?{x:1,y:0}:{x:-1,y:0}}
-function turnRight(){if(!playing)return;nextDir=dir.x===1?{x:0,y:1}:dir.x===-1?{x:0,y:-1}:dir.y===1?{x:-1,y:0}:{x:1,y:0}}
-// KEYBOARD - Arrow, WASD, Nokia 2-4-6-8, 7 & 3
-addEventListener('keydown',e=>{let k=e.key.toLowerCase();
-if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k))e.preventDefault();
-if(k==='arrowup'||k==='w'||k==='2')setDir(0,-1);
-if(k==='arrowdown'||k==='s'||k==='8')setDir(0,1);
-if(k==='arrowleft'||k==='a'||k==='4')setDir(-1,0);
-if(k==='arrowright'||k==='d'||k==='6')setDir(1,0);
-if(k==='7')turnLeft();   // Nokia 7 = Left
-if(k==='3')turnRight();  // Nokia 3 = Right
-if(k===' '&&!playing)startGame();
-});
-// MOUSE - susundan ni Snakey ang mouse
-function mouseDir(clientX,clientY){if(!playing||mode!=='mouse')return;let r=c.getBoundingClientRect();mouse.x=(clientX-r.left)*360/r.width;mouse.y=(clientY-r.top)*360/r.height;let hx=snake[0].x*B+10,hy=snake[0].y*B+10,dx=mouse.x-hx,dy=mouse.y-hy;if(Math.abs(dx)<12&&Math.abs(dy)<12)return;if(Math.abs(dx)>Math.abs(dy))setDir(dx>0?1:-1,0);else setDir(0,dy>0?1:-1)}
+function pick(id){sfxClick();let s=skins.find(a=>a.id===id);if(s.premium)return alert('Premium coming soon');if(s.need&&best<s.need)return alert('Need Best '+s.need);if(s.needCoins&&coins<s.needCoins)return alert('Need coins');skinId=id;shopRender();draw()}
+function toggleShop(){sfxClick();shop.style.display=shop.style.display==='block'?'none':'block';shopRender()}
+function setDir(a,b){if(!playing)return;sfxClick();if(a===-dir.x&&b===-dir.y)return;nextDir={x:a,y:b}}
+function turnLeft(){if(!playing)return;sfxTurn();nextDir=dir.x===1?{x:0,y:-1}:dir.x===-1?{x:0,y:1}:dir.y===1?{x:1,y:0}:{x:-1,y:0}}
+function turnRight(){if(!playing)return;sfxTurn();nextDir=dir.x===1?{x:0,y:1}:dir.x===-1?{x:0,y:-1}:dir.y===1?{x:-1,y:0}:{x:1,y:0}}
+addEventListener('keydown',e=>{let k=e.key.toLowerCase();if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k))e.preventDefault();if(k==='arrowup'||k==='w'||k==='2')setDir(0,-1);if(k==='arrowdown'||k==='s'||k==='8')setDir(0,1);if(k==='arrowleft'||k==='a'||k==='4')setDir(-1,0);if(k==='arrowright'||k==='d'||k==='6')setDir(1,0);if(k==='7')turnLeft();if(k==='3')turnRight();if(k===' '&&!playing)startGame()});
+function mouseDir(cx,cy){if(!playing||mode!=='mouse')return;let r=c.getBoundingClientRect();mouse.x=(cx-r.left)*360/r.width;mouse.y=(cy-r.top)*360/r.height;let hx=snake[0].x*B+10,hy=snake[0].y*B+10,dx=mouse.x-hx,dy=mouse.y-hy;if(Math.abs(dx)<12&&Math.abs(dy)<12)return;if(Math.abs(dx)>Math.abs(dy))setDir(dx>0?1:-1,0);else setDir(0,dy>0?1:-1)}
 c.addEventListener('mousemove',e=>mouseDir(e.clientX,e.clientY));
-c.addEventListener('click',e=>{let old=mode;mode='mouse';mouseDir(e.clientX,e.clientY);mode=old});
 let sx,sy;c.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});c.addEventListener('touchend',e=>{if(mode!=='swipe')return;let dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;Math.abs(dx)>Math.abs(dy)?setDir(dx>0?1:-1,0):setDir(0,dy>0?1:-1)},{passive:true});
 function place(){do{food={x:Math.random()*N|0,y:Math.random()*N|0}}while(snake.some(s=>s.x===food.x&&s.y===food.y))}
-function startGame(){clearInterval(iv);reset();playing=true;ui();draw();iv=setInterval(tick,stages[0].speed)}
-function tick(){t++;dir=nextDir;let h={x:snake[0].x+dir.x,y:snake[0].y+dir.y};if(h.x<0||h.y<0||h.x>=N||h.y>=N||snake.some(s=>s.x===h.x&&s.y===h.y))return over();snake.unshift(h);if(h.x===food.x&&h.y===food.y){score+=10;coins+=10;best=Math.max(best,score);localStorage.setItem('snakey_best',best);localStorage.setItem('snakey_coins',coins);place();let ns=stages.reduce((a,s,i)=>score>=s.need?i:a,0);if(ns!==stage){stage=ns;clearInterval(iv);iv=setInterval(tick,stages[stage].speed);alert('🎉 STAGE '+(stage+1)+' '+stages[stage].name)}}else snake.pop();draw();ui()}
-function over(){clearInterval(iv);playing=false;alert('💀 GAME OVER\nScore '+score+' Best '+best+'\nBalik Stage 1');reset();ui();draw()}
-function ball(cx,cy,r,sk){x.fillStyle='rgba(0,0,0,.45)';x.beginPath();x.ellipse(cx,cy+r*0.85,r*0.9,r*0.35,0,0,7);x.fill();let g=x.createRadialGradient(cx-r*0.35,cy-r*0.4,r*0.1,cx,cy,r);g.addColorStop(0,sk.light);g.addColorStop(0.35,sk.color);g.addColorStop(1,sk.dark);x.fillStyle=g;x.beginPath();x.arc(cx,cy-2,r,0,7);x.fill();x.fillStyle='rgba(255,255,255,.75)';x.beginPath();x.ellipse(cx-r*0.35,cy-r*0.45,r*0.28,r*0.16,-0.6,0,7);x.fill()}
+function startGame(){ac();clearInterval(iv);reset();playing=true;ui();draw();iv=setInterval(tick,stages[0].speed);startMusic();sfxClick()}
+function tick(){t++;dir=nextDir;let h={x:snake[0].x+dir.x,y:snake[0].y+dir.y};if(h.x<0||h.y<0||h.x>=N||h.y>=N||snake.some(s=>s.x===h.x&&s.y===h.y))return over();snake.unshift(h);if(h.x===food.x&&h.y===food.y){sfxEat();score+=10;coins+=10;best=Math.max(best,score);localStorage.setItem('snakey_best',best);localStorage.setItem('snakey_coins',coins);place();let ns=stages.reduce((a,s,i)=>score>=s.need?i:a,0);if(ns!==stage){stage=ns;clearInterval(iv);iv=setInterval(tick,stages[stage].speed);startMusic();sfxUnlock();alert('🎉 STAGE '+(stage+1)+' '+stages[stage].name+'\nMusic bumilis na! '+[110,125,140,155,170,185,200,220][stage]+' BPM!')}}else snake.pop();draw();ui()}
+function over(){clearInterval(iv);playing=false;stopMusic();sfxOver();alert('💀 GAME OVER\nScore '+score+' Best '+best+'\nBalik Stage 1');reset();ui();draw()}
+function ball(cx,cy,r,sk){x.fillStyle='rgba(0,0,0,.45)';x.beginPath();x.ellipse(cx,cy+r*0.85,r*0.9,r*0.35,0,0,7);x.fill();let g=x.createRadialGradient(cx-r*0.35,cy-r*0.4,r*0.1,cx,cy,r);g.addColorStop(0,sk.light);g.addColorStop(0.35,sk.color);g.addColorStop(1,sk.dark);x.fillStyle=g;x.beginPath();x.arc(cx,cy-2,r,0,7);x.fill();x.fillStyle='rgba(255,255,255,.75)';x.beginPath();x.ellipse(cx-r*0.35,cy-r*0.45,r*0.28,r*0.16,-0.6,0,7);x.fill();x.strokeStyle='rgba(0,0,0,.15)';x.lineWidth=1;x.beginPath();x.arc(cx,cy-2,r*0.6,0,7);x.stroke()}
 function draw(){let st=stages[stage];for(let i=0;i<N;i++)for(let j=0;j<N;j++){x.fillStyle=(i+j)%2?st.a:st.b;x.fillRect(i*B,j*B,B,B);x.fillStyle='rgba(255,255,255,.06)';x.fillRect(i*B,j*B,B,2);x.fillStyle='rgba(0,0,0,.25)';x.fillRect(i*B,j*B+B-2,B,2)}
 let bob=Math.sin(t*0.6)*2,fx=food.x*B+10,fy=food.y*B+10+bob;x.fillStyle='rgba(0,0,0,.5)';x.beginPath();x.ellipse(fx,food.y*B+17,8,3,0,0,7);x.fill();let ag=x.createRadialGradient(fx-3,fy-4,2,fx,fy,10);ag.addColorStop(0,'#ffb3b3');ag.addColorStop(0.4,'#ff2d2d');ag.addColorStop(1,'#7a0000');x.fillStyle=ag;x.beginPath();x.arc(fx,fy,9,0,7);x.fill();x.fillStyle='rgba(255,255,255,.85)';x.beginPath();x.ellipse(fx-3,fy-4,3,2,-0.6,0,7);x.fill();x.strokeStyle='#5a3310';x.lineWidth=2;x.beginPath();x.moveTo(fx,fy-8);x.lineTo(fx+2,fy-12);x.stroke();x.fillStyle='#4ade80';x.beginPath();x.ellipse(fx+5,fy-11,4,2,0.5,0,7);x.fill();
 let sk=skins.find(s=>s.id===skinId);for(let idx=snake.length-1;idx>=0;idx--){let s=snake[idx];ball(s.x*B+10,s.y*B+10,idx===0?10.5:Math.max(5.5,9.5-idx*0.25),sk)}
 let h=snake[0],hx=h.x*B+10,hy=h.y*B+8;[[dir.y*4,-dir.x*4],[-dir.y*4,dir.x*4]].forEach(o=>{let ex=hx+o[0]+dir.x*3,ey=hy+o[1]+dir.y*3;x.fillStyle='#fff';x.beginPath();x.arc(ex,ey,4,0,7);x.fill();x.fillStyle='#000';x.beginPath();x.arc(ex+dir.x*1.5,ey+dir.y*1.5,2,0,7);x.fill()});
 if(mode==='mouse'&&playing){x.strokeStyle='rgba(255,255,255,.6)';x.beginPath();x.arc(mouse.x,mouse.y,8,0,7);x.stroke()}
-if(!playing){x.fillStyle='rgba(0,0,0,.5)';x.fillRect(0,0,360,360);x.fillStyle='#fff';x.font='bold 22px Arial';x.textAlign='center';x.fillText('PINDUTIN ANG ▶ PLAY',180,180)}}
+if(!playing){x.fillStyle='rgba(0,0,0,.25)';x.fillRect(0,0,360,20);x.fillStyle='#fff';x.font='bold 12px Arial';x.textAlign='center';x.fillText('PINDUTIN ANG ▶ PLAY SA BABA',180,14)}}
 reset();ui();shopRender();draw();
 </script>
 </body>
