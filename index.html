@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-<title>SNAKEY X - 3D Snake Game</title>
+<title>SNAKEY X - Realistic Snake Game</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:Arial;background:radial-gradient(circle at top,#1a3a2a,#030a03);color:#fff;text-align:center;padding:10px;min-height:100vh}
 .top{display:flex;justify-content:space-between;max-width:380px;margin:0 auto}
@@ -27,9 +27,9 @@ select{padding:10px;border-radius:10px;font-weight:800;background:#222;color:#ff
 </style>
 </head>
 <body>
-<div class="top"><div class="badge">🔥 V10 SMOOTH</div><div class="badge" id="musicBadge">🎵 MUSIC: OFF</div></div>
+<div class="top"><div class="badge">🐍 V11 REALISTIC</div><div class="badge" id="musicBadge">🎵 MUSIC: OFF</div></div>
 <h1>SNAKEY <span>X</span></h1>
-<div class="sub">SMOOTH 3D SNAKE • 60 FPS • No Popups, Just Play!</div>
+<div class="sub">REALISTIC SMOOTH SNAKE • Beautiful Stages • No Popups!</div>
 <div class="hud"><div class="card">🍎<br><b id="score">0</b><br><small>SCORE</small></div><div class="card">🏆<br><b id="best">0</b><br><small>BEST</small></div><div class="card">🪙<br><b id="coins">0</b><br><small>COINS</small></div></div>
 <div class="stage" id="stageText">STAGE 1 - GARDEN 🌱</div>
 <div class="progress"><div id="prog"></div></div>
@@ -62,17 +62,27 @@ function toggleSound(){soundOn=!soundOn;document.getElementById('sndBtn').textCo
 function startMusic(){stopMusic();let bpm=[110,125,140,155,170,185,200,220][Math.min(stage,7)];let interval=60000/bpm/2;musicStep=0;document.getElementById('musicBadge').textContent='🎵 STAGE '+(stage+1)+' • '+bpm+' BPM';musicTimer=setInterval(()=>{if(!soundOn||!playing)return;musicStep++;let base=[110,131,165,196,220,196,165,131][musicStep%8];beep(base,0.15,'triangle',0.08+stage*0.01);if(musicStep%2===0)beep(base*2,0.12,'square',0.04+stage*0.008);if(stage>=4&&musicStep%4===0)beep(base*3,0.1,'sawtooth',0.05)},interval)}
 function stopMusic(){if(musicTimer)clearInterval(musicTimer);musicTimer=null;document.getElementById('musicBadge').textContent='🎵 MUSIC: OFF'}
 const c=document.getElementById('game'),x=c.getContext('2d'),B=20,N=18;
-let snake,prevSnake,food,dir,nextDir,score=0,coins=+localStorage.getItem('snakey_coins')||0,best=+localStorage.getItem('snakey_best')||0,skinId='classic',stage=0,playing=false,mode='buttons',mouse={x:300,y:180},banner='',bannerTime=0,dead=false,particles=[],floaters=[],lastStep=0,stepMs=175,raf=null;
-const skins=[{id:'classic',name:'Snakey Classic',color:'#7CFC00',dark:'#2f6b00',light:'#e2ffb8',desc:'FREE',need:0},{id:'blue',name:'Snakey Blue',color:'#38bdf8',dark:'#075985',light:'#e0f2fe',desc:'Unlock at Best 100',need:100},{id:'fire',name:'Snakey Fire',color:'#f97316',dark:'#7c2d12',light:'#ffedd5',desc:'Unlock at Best 300',need:300},{id:'pink',name:'Snakey Pink',color:'#f472b6',dark:'#831843',light:'#fce7f3',desc:'Unlock at Best 500',need:500},{id:'gold',name:'Snakey Gold 👑',color:'#facc15',dark:'#713f12',light:'#fef9c3',desc:'500 Coins',needCoins:500},{id:'galaxy',name:'Snakey Galaxy ✨',color:'#a78bfa',dark:'#4c1d95',light:'#ede9fe',desc:'1000 Coins',needCoins:1000},{id:'dragon',name:'Snakey Dragon 🐉',color:'#ef4444',dark:'#450a0a',light:'#fee2e2',desc:'PREMIUM $2.99',premium:1,price:'$2.99'},{id:'diamond',name:'Snakey Diamond 💎',color:'#e0f2fe',dark:'#0369a1',light:'#ffffff',desc:'PREMIUM $3.99',premium:1,price:'$3.99'}];
-const stages=[{name:'GARDEN 🌱',a:'#1e5220',b:'#143a16',speed:170,need:0},{name:'DESERT 🏜️',a:'#6b4d16',b:'#4a340e',speed:150,need:50},{name:'NIGHT CITY 🌃',a:'#22225c',b:'#141436',speed:135,need:100},{name:'ICE WORLD ❄️',a:'#1a5a74',b:'#0f3a4a',speed:123,need:150},{name:'LAVA WORLD 🌋',a:'#5c1818',b:'#380f0f',speed:112,need:200},{name:'SPACE 🚀',a:'#161646',b:'#0a0a24',speed:102,need:250},{name:'CANDY LAND 🍬',a:'#5c1a5c',b:'#381038',speed:93,need:300},{name:'BOSS STAGE 👑',a:'#2e2e2e',b:'#171717',speed:83,need:350}];
-function reset(){snake=[{x:8,y:9},{x:7,y:9},{x:6,y:9},{x:5,y:9}];prevSnake=JSON.parse(JSON.stringify(snake));dir={x:1,y:0};nextDir=dir;food={x:13,y:9};score=0;stage=0;dead=false;particles=[];floaters=[];stepMs=stages[0].speed}
+let snake,prevSnake,food,dir,nextDir,score=0,coins=+localStorage.getItem('snakey_coins')||0,best=+localStorage.getItem('snakey_best')||0,skinId='classic',stage=0,playing=false,mode='buttons',mouse={x:300,y:180},banner='',bannerTime=0,dead=false,particles=[],floaters=[],lastStep=0,stepMs=165,raf=null;
+// decorations per stage (fixed positions)
+let deco=[];for(let i=0;i<45;i++)deco.push({x:(i*73)%360,y:(i*137)%360,s:0.6+((i*7)%10)/12,r:i});
+const skins=[{id:'classic',name:'Green Python',color:'#4caf2e',dark:'#1e4d12',light:'#b8f090',belly:'#e8f5c8',desc:'FREE',need:0},{id:'blue',name:'Blue Viper',color:'#1e9bd8',dark:'#0a3a55',light:'#bdeaff',belly:'#e0f4ff',desc:'Unlock at Best 100',need:100},{id:'fire',name:'Fire Cobra',color:'#e85d04',dark:'#5c1e00',light:'#ffd0a8',belly:'#ffe8cc',desc:'Unlock at Best 300',need:300},{id:'pink',name:'Pink Boa',color:'#e85a9a',dark:'#5c1230',light:'#ffd0e4',belly:'#ffe8f2',desc:'Unlock at Best 500',need:500},{id:'gold',name:'Gold King 👑',color:'#d4a017',dark:'#5c3d00',light:'#fff0b0',belly:'#fff8d0',desc:'500 Coins',needCoins:500},{id:'galaxy',name:'Galaxy Serpent ✨',color:'#7b5ce0',dark:'#2a1660',light:'#ddd0ff',belly:'#efeaff',desc:'1000 Coins',needCoins:1000},{id:'dragon',name:'Dragon 🐉',color:'#c81e1e',dark:'#400505',light:'#ffc0c0',belly:'#ffe0e0',desc:'PREMIUM $2.99',premium:1,price:'$2.99'},{id:'diamond',name:'Diamond 💎',color:'#cfeef8',dark:'#2a6a85',light:'#ffffff',belly:'#ffffff',desc:'PREMIUM $3.99',premium:1,price:'$3.99'}];
+const stages=[
+{name:'GARDEN 🌱',a:'#2a6b2a',b:'#1f5520',speed:165,need:0},
+{name:'DESERT 🏜️',a:'#c9a24d',b:'#b08a35',speed:148,need:50},
+{name:'NIGHT CITY 🌃',a:'#1a1a3a',b:'#12122a',speed:133,need:100},
+{name:'ICE WORLD ❄️',a:'#a8d4e8',b:'#8abfd8',speed:121,need:150},
+{name:'LAVA WORLD 🌋',a:'#2a1212',b:'#1c0a0a',speed:110,need:200},
+{name:'SPACE 🚀',a:'#0a0a2e',b:'#050518',speed:100,need:250},
+{name:'CANDY LAND 🍬',a:'#f2a8c8',b:'#e88ab5',speed:92,need:300},
+{name:'BOSS STAGE 👑',a:'#1a1a1a',b:'#0f0f0f',speed:82,need:350}];
+function reset(){snake=[{x:8,y:9},{x:7,y:9},{x:6,y:9},{x:5,y:9},{x:4,y:9}];prevSnake=JSON.parse(JSON.stringify(snake));dir={x:1,y:0};nextDir=dir;food={x:13,y:9};score=0;stage=0;dead=false;particles=[];floaters=[];stepMs=stages[0].speed}
 function changeCtrl(v){mode=v;sfxClick();['buttons','mouse','keyboard','swipe','joystick','nokia','turn'].forEach(m=>document.getElementById('ctrl-'+m).style.display=m===v?'block':'none')}
 const scoreEl=document.getElementById('score'),bestEl=document.getElementById('best'),coinsEl=document.getElementById('coins'),stageText=document.getElementById('stageText'),nextText=document.getElementById('nextText'),prog=document.getElementById('prog'),skinsEl=document.getElementById('skins'),shop=document.getElementById('shop');
 function ui(){scoreEl.textContent=score;bestEl.textContent=best;coinsEl.textContent=coins;stageText.textContent='STAGE '+(stage+1)+' - '+stages[stage].name;let n=stages[stage+1];nextText.textContent=n?('Need '+n.need+' points to reach Stage '+(stage+2)):'BOSS ENDLESS MODE!';prog.style.width=n?Math.min(100,(score-stages[stage].need)/(n.need-stages[stage].need)*100)+'%':'100%'}
-function shopRender(){skinsEl.innerHTML=skins.map(s=>`<div class="skin"><div><b style="color:${s.color}">● ${s.name}</b><br><small>${s.desc}</small></div><button class="btn play" onclick="pick('${s.id}')">${skinId===s.id?'✓ SELECTED':s.premium?'BUY '+s.price:'SELECT'}</button></div>`).join('')}
+function shopRender(){skinsEl.innerHTML=skins.map(s=>`<div class="skin"><div><b style="color:${s.color}">🐍 ${s.name}</b><br><small>${s.desc}</small></div><button class="btn play" onclick="pick('${s.id}')">${skinId===s.id?'✓ SELECTED':s.premium?'BUY '+s.price:'SELECT'}</button></div>`).join('')}
 function pick(id){let s=skins.find(a=>a.id===id);if(s.premium){banner='PREMIUM COMING SOON!';bannerTime=90;return}if(s.need&&best<s.need){banner='NEED BEST '+s.need;bannerTime=90;return}if(s.needCoins&&coins<s.needCoins){banner='NEED '+s.needCoins+' COINS';bannerTime=90;return}skinId=id;shopRender()}
 function toggleShop(){sfxClick();shop.style.display=shop.style.display==='block'?'none':'block';shopRender()}
-function setDir(a,b){if(!playing)return;if(a===-dir.x&&b===-dir.y)return;if(nextDir.x!==a||nextDir.y!==b)sfxClick();nextDir={x:a,y:b}}
+function setDir(a,b){if(!playing)return;if(a===-dir.x&&b===-dir.y)return;nextDir={x:a,y:b}}
 function turnLeft(){if(!playing)return;sfxTurn();nextDir=dir.x===1?{x:0,y:-1}:dir.x===-1?{x:0,y:1}:dir.y===1?{x:1,y:0}:{x:-1,y:0}}
 function turnRight(){if(!playing)return;sfxTurn();nextDir=dir.x===1?{x:0,y:1}:dir.x===-1?{x:0,y:-1}:dir.y===1?{x:-1,y:0}:{x:1,y:0}}
 addEventListener('keydown',e=>{let k=e.key.toLowerCase();if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k))e.preventDefault();if(k==='arrowup'||k==='w'||k==='2')setDir(0,-1);if(k==='arrowdown'||k==='s'||k==='8')setDir(0,1);if(k==='arrowleft'||k==='a'||k==='4')setDir(-1,0);if(k==='arrowright'||k==='d'||k==='6')setDir(1,0);if(k==='7')turnLeft();if(k==='3')turnRight();if(k===' '&&!playing)startGame()});
@@ -81,31 +91,81 @@ c.addEventListener('mousemove',e=>mouseDir(e.clientX,e.clientY));
 c.addEventListener('click',()=>{if(!playing)startGame()});
 let sx,sy;c.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});c.addEventListener('touchend',e=>{if(mode!=='swipe')return;let dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;Math.abs(dx)>Math.abs(dy)?setDir(dx>0?1:-1,0):setDir(0,dy>0?1:-1)},{passive:true});
 function place(){do{food={x:Math.random()*N|0,y:Math.random()*N|0}}while(snake.some(s=>s.x===food.x&&s.y===food.y))}
-function burst(px,py,col){for(let i=0;i<22;i++){let a=Math.random()*Math.PI*2,sp=1+Math.random()*3;particles.push({x:px,y:py,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-1,life:1,col})}}
+function burst(px,py,col){for(let i=0;i<26;i++){let a=Math.random()*Math.PI*2,sp=1+Math.random()*3.2;particles.push({x:px,y:py,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-1,life:1,col})}}
 function startGame(){ac();reset();playing=true;dead=false;banner='';bannerTime=0;lastStep=performance.now();ui();startMusic();sfxClick();if(!raf)raf=requestAnimationFrame(loop)}
-function step(){prevSnake=JSON.parse(JSON.stringify(snake));dir=nextDir;let h={x:snake[0].x+dir.x,y:snake[0].y+dir.y};if(h.x<0||h.y<0||h.x>=N||h.y>=N||snake.some(s=>s.x===h.x&&s.y===h.y))return over();snake.unshift(h);if(h.x===food.x&&h.y===food.y){sfxEat();burst(food.x*B+10,food.y*B+10,'#ff4444');burst(food.x*B+10,food.y*B+10,'#7CFC00');floaters.push({x:food.x*B+10,y:food.y*B,txt:'+10',life:1});score+=10;coins+=10;best=Math.max(best,score);localStorage.setItem('snakey_best',best);localStorage.setItem('snakey_coins',coins);place();let ns=stages.reduce((a,s,i)=>score>=s.need?i:a,0);if(ns!==stage){stage=ns;stepMs=stages[stage].speed;startMusic();sfxUnlock();banner='STAGE '+(stage+1)+' - '+stages[stage].name;bannerTime=110}}else{snake.pop();prevSnake.pop()}ui()}
+function step(){prevSnake=JSON.parse(JSON.stringify(snake));dir=nextDir;let h={x:snake[0].x+dir.x,y:snake[0].y+dir.y};if(h.x<0||h.y<0||h.x>=N||h.y>=N||snake.some(s=>s.x===h.x&&s.y===h.y))return over();snake.unshift(h);if(h.x===food.x&&h.y===food.y){sfxEat();burst(food.x*B+10,food.y*B+10,'#ff4444');burst(food.x*B+10,food.y*B+10,'#ffd700');floaters.push({x:food.x*B+10,y:food.y*B,txt:'+10',life:1});score+=10;coins+=10;best=Math.max(best,score);localStorage.setItem('snakey_best',best);localStorage.setItem('snakey_coins',coins);place();let ns=stages.reduce((a,s,i)=>score>=s.need?i:a,0);if(ns!==stage){stage=ns;stepMs=stages[stage].speed;startMusic();sfxUnlock();banner='STAGE '+(stage+1)+' - '+stages[stage].name;bannerTime=110}}else{snake.pop();prevSnake.pop()}ui()}
 function over(){playing=false;dead=true;stopMusic();sfxOver();burst(snake[0].x*B+10,snake[0].y*B+10,'#ffffff');banner='GAME OVER! SCORE '+score;bannerTime=99999;ui()}
-function ball(cx,cy,r,sk){x.fillStyle='rgba(0,0,0,.45)';x.beginPath();x.ellipse(cx,cy+r*0.9,r*0.95,r*0.35,0,0,7);x.fill();let g=x.createRadialGradient(cx-r*0.35,cy-r*0.45,r*0.1,cx,cy,r);g.addColorStop(0,sk.light);g.addColorStop(0.35,sk.color);g.addColorStop(1,sk.dark);x.fillStyle=g;x.beginPath();x.arc(cx,cy-2,r,0,7);x.fill();x.fillStyle='rgba(255,255,255,.8)';x.beginPath();x.ellipse(cx-r*0.35,cy-r*0.5,r*0.28,r*0.15,-0.6,0,7);x.fill()}
+// ===== STAGE BACKGROUNDS =====
+function drawBG(now){let st=stages[stage];
+for(let i=0;i<N;i++)for(let j=0;j<N;j++){x.fillStyle=(i+j)%2?st.a:st.b;x.fillRect(i*B,j*B,B,B)}
+x.save();
+if(stage===0){ // Garden: grass + flowers
+deco.forEach((d,i)=>{x.strokeStyle='rgba(20,80,20,.7)';x.lineWidth=1.5;for(let k=-1;k<2;k++){x.beginPath();x.moveTo(d.x+k*3,d.y);x.quadraticCurveTo(d.x+k*4,d.y-7*d.s,d.x+k*6,d.y-11*d.s);x.stroke()}if(i%5===0){x.fillStyle=['#ff6b9d','#ffd93d','#ffffff','#c084fc'][i%4];for(let p=0;p<5;p++){let a=p/5*Math.PI*2;x.beginPath();x.arc(d.x+Math.cos(a)*3.5,d.y-4+Math.sin(a)*3.5,2.6,0,7);x.fill()}x.fillStyle='#ffaa00';x.beginPath();x.arc(d.x,d.y-4,2.2,0,7);x.fill()}})}
+else if(stage===1){ // Desert: dunes + cactus + rocks
+deco.forEach((d,i)=>{if(i%6===0){x.fillStyle='#2e7d32';x.fillRect(d.x-2,d.y-14*d.s,5,16*d.s);x.fillRect(d.x-7,d.y-9*d.s,4,3);x.fillRect(d.x-7,d.y-13*d.s,3,7);x.fillRect(d.x+4,d.y-7*d.s,4,3);x.fillRect(d.x+5,d.y-11*d.s,3,7)}else if(i%3===0){x.fillStyle='rgba(120,85,30,.5)';x.beginPath();x.ellipse(d.x,d.y,9*d.s,3*d.s,0,0,7);x.fill()}else{x.fillStyle='rgba(90,65,25,.6)';x.beginPath();x.arc(d.x,d.y,2.2*d.s,0,7);x.fill()}})}
+else if(stage===2){ // Night City: buildings silhouette + lit windows + moon
+x.fillStyle='#f5f0c8';x.beginPath();x.arc(322,38,17,0,7);x.fill();x.fillStyle=st.a;x.beginPath();x.arc(314,33,14,0,7);x.fill();
+for(let i=0;i<9;i++){let bw=42,bh=55+((i*47)%75),bx=i*42-4;x.fillStyle='rgba(5,5,18,.75)';x.fillRect(bx,360-bh,bw-4,bh);for(let wy=360-bh+8;wy<350;wy+=13)for(let wx=bx+6;wx<bx+bw-10;wx+=11){if(((wx*7+wy*13)%5)<2){x.fillStyle=(Math.sin(now/700+wx+wy)>0?'#ffd93d':'#ffaa33');x.globalAlpha=0.85;x.fillRect(wx,wy,5,7);x.globalAlpha=1}}}}
+else if(stage===3){ // Ice: snow falling + sparkles
+deco.forEach((d,i)=>{let yy=(d.y+now/18*d.s)%370-5,xx=d.x+Math.sin(now/600+i)*6;x.fillStyle='rgba(255,255,255,.9)';x.beginPath();x.arc(xx,yy,2.4*d.s,0,7);x.fill()});x.fillStyle='rgba(255,255,255,.35)';x.fillRect(0,332,360,28)}
+else if(stage===4){ // Lava: glowing cracks
+deco.forEach((d,i)=>{if(i%2)return;let glow=0.55+Math.sin(now/280+i)*0.35;x.strokeStyle=`rgba(255,${90+glow*70|0},0,${glow})`;x.lineWidth=2.2;x.shadowColor='#ff5500';x.shadowBlur=9;x.beginPath();x.moveTo(d.x-14,d.y);x.lineTo(d.x-4,d.y+4);x.lineTo(d.x+5,d.y-3);x.lineTo(d.x+15,d.y+3);x.stroke();x.shadowBlur=0})}
+else if(stage===5){ // Space: twinkling stars + planet
+let pg=x.createRadialGradient(312,52,4,320,60,34);pg.addColorStop(0,'#c4b5fd');pg.addColorStop(1,'#4c1d95');x.fillStyle=pg;x.beginPath();x.arc(320,60,27,0,7);x.fill();x.strokeStyle='rgba(196,181,253,.7)';x.lineWidth=4;x.beginPath();x.ellipse(320,64,42,11,-0.35,0,7);x.stroke();
+deco.forEach((d,i)=>{let tw=0.35+Math.abs(Math.sin(now/420+i*1.7))*0.65;x.globalAlpha=tw;x.fillStyle='#fff';x.beginPath();x.arc(d.x,d.y,1.7*d.s,0,7);x.fill()});x.globalAlpha=1}
+else if(stage===6){ // Candy: lollipops + sprinkles
+deco.forEach((d,i)=>{if(i%6===0){x.strokeStyle='#fff';x.lineWidth=2.5;x.beginPath();x.moveTo(d.x,d.y);x.lineTo(d.x,d.y-15);x.stroke();x.fillStyle=['#ff4d8d','#4dc9ff','#ffd93d'][i%3];x.beginPath();x.arc(d.x,d.y-20,8,0,7);x.fill();x.strokeStyle='#fff';x.lineWidth=2;x.beginPath();x.arc(d.x,d.y-20,4.5,0,5);x.stroke()}else{x.save();x.translate(d.x,d.y);x.rotate(d.r);x.fillStyle=['#ff4d8d','#4dc9ff','#ffd93d','#7CFC00'][i%4];x.fillRect(-4,-1.2,8,2.4);x.restore()}})}
+else{ // Boss: dark + red glow spots + embers rising
+deco.forEach((d,i)=>{let yy=370-((d.y+now/14*d.s)%380);x.globalAlpha=0.5+Math.sin(now/300+i)*0.3;x.fillStyle='#ff5533';x.shadowColor='#ff2200';x.shadowBlur=8;x.beginPath();x.arc(d.x+Math.sin(now/500+i)*5,yy,2*d.s,0,7);x.fill();x.shadowBlur=0});x.globalAlpha=1}
+x.restore();
+let vg=x.createRadialGradient(180,180,70,180,180,285);vg.addColorStop(0,'rgba(255,255,255,.07)');vg.addColorStop(1,'rgba(0,0,0,.38)');x.fillStyle=vg;x.fillRect(0,0,360,360);}
+// ===== REALISTIC SNAKE =====
+function drawSnake(alpha,now){let sk=skins.find(s=>s.id===skinId);
+// interpolated center points
+let pts=snake.map((s,i)=>{let p=prevSnake[Math.min(i,prevSnake.length-1)]||s;return{x:(p.x+(s.x-p.x)*alpha)*B+10,y:(p.y+(s.y-p.y)*alpha)*B+10}});
+// build smooth curve with many points (Catmull-Rom-ish via quadratic midpoints)
+let curve=[];for(let i=0;i<pts.length-1;i++){for(let k=0;k<6;k++){let t=k/6;curve.push({x:pts[i].x+(pts[i+1].x-pts[i].x)*t,y:pts[i].y+(pts[i+1].y-pts[i].y)*t})}}curve.push(pts[pts.length-1]);
+// shadow
+x.strokeStyle='rgba(0,0,0,.4)';x.lineCap='round';x.lineJoin='round';
+for(let i=curve.length-1;i>0;i--){let t=i/curve.length,r=11*(1-t*0.72);x.lineWidth=r*1.55;x.beginPath();x.moveTo(curve[i].x,curve[i].y+5);x.lineTo(curve[i-1].x,curve[i-1].y+5);x.stroke()}
+// body: tapered segments tail->head with scale pattern
+for(let i=curve.length-1;i>=0;i--){let t=i/Math.max(1,curve.length-1);let r=11.5*(1-t*0.75);let p=curve[i];
+let g=x.createRadialGradient(p.x-r*0.35,p.y-r*0.45,r*0.15,p.x,p.y,r*1.15);g.addColorStop(0,sk.light);g.addColorStop(0.45,sk.color);g.addColorStop(1,sk.dark);
+x.fillStyle=g;x.beginPath();x.arc(p.x,p.y,r,0,7);x.fill();
+// dark diamond scale marking every few segments
+if(i%5===2&&i>4){x.fillStyle='rgba(0,0,0,.28)';x.save();x.translate(p.x,p.y);x.rotate(Math.atan2((curve[i-1]?.y||p.y)-p.y,(curve[i-1]?.x||p.x)-p.x));x.beginPath();x.moveTo(r*0.75,0);x.lineTo(0,r*0.55);x.lineTo(-r*0.75,0);x.lineTo(0,-r*0.55);x.closePath();x.fill();x.restore()}
+// scale arcs
+if(i%3===0){x.strokeStyle='rgba(0,0,0,.18)';x.lineWidth=1;x.beginPath();x.arc(p.x,p.y,r*0.72,0.4,2.6);x.stroke()}
+// glossy highlight
+x.fillStyle='rgba(255,255,255,.35)';x.beginPath();x.ellipse(p.x-r*0.32,p.y-r*0.42,r*0.3,r*0.15,-0.6,0,7);x.fill()}
+// HEAD: realistic triangular head facing dir
+let h=pts[0],ang=Math.atan2(dir.y,dir.x);
+x.save();x.translate(h.x,h.y);x.rotate(ang);
+// tongue flicking
+if(Math.sin(now/260)>0.55){x.strokeStyle='#e63950';x.lineWidth=2.2;x.lineCap='round';x.beginPath();x.moveTo(13,0);x.lineTo(21,0);x.moveTo(21,0);x.lineTo(26,-3.5);x.moveTo(21,0);x.lineTo(26,3.5);x.stroke()}
+// head shape
+let hg=x.createRadialGradient(-2,-4,2,0,0,15);hg.addColorStop(0,sk.light);hg.addColorStop(0.5,sk.color);hg.addColorStop(1,sk.dark);x.fillStyle=hg;
+x.beginPath();x.moveTo(15,0);x.quadraticCurveTo(10,-8.5,0,-9.5);x.quadraticCurveTo(-11,-8,-11,0);x.quadraticCurveTo(-11,8,0,9.5);x.quadraticCurveTo(10,8.5,15,0);x.fill();
+x.strokeStyle='rgba(0,0,0,.25)';x.lineWidth=1;x.stroke();
+// head scales
+x.strokeStyle='rgba(0,0,0,.22)';x.beginPath();x.arc(1,0,6.5,-1.1,1.1);x.stroke();x.beginPath();x.moveTo(-8,0);x.lineTo(9,0);x.stroke();
+// nostrils
+x.fillStyle='rgba(0,0,0,.6)';x.beginPath();x.arc(11.5,-2.4,1.1,0,7);x.arc(11.5,2.4,1.1,0,7);x.fill();
+// eyes: golden with vertical slit pupil (real snake)
+[-6,6].forEach(ey=>{x.fillStyle='#f5c542';x.beginPath();x.arc(3.5,ey,3.9,0,7);x.fill();x.strokeStyle='rgba(0,0,0,.4)';x.stroke();x.fillStyle='#111';x.beginPath();x.ellipse(4.3,ey,1.15,2.9,0,0,7);x.fill();x.fillStyle='#fff';x.beginPath();x.arc(2.6,ey-1.4,1,0,7);x.fill()});
+x.restore()}
 function loop(now){raf=requestAnimationFrame(loop);let alpha=0;if(playing){let elapsed=now-lastStep;while(elapsed>=stepMs){step();lastStep+=stepMs;elapsed=now-lastStep;if(!playing)break}alpha=Math.min(1,(now-lastStep)/stepMs)}draw(alpha,now)}
-function draw(alpha,now){let st=stages[stage];let vg=x.createRadialGradient(180,180,60,180,180,280);vg.addColorStop(0,'rgba(255,255,255,.08)');vg.addColorStop(1,'rgba(0,0,0,.35)');
-for(let i=0;i<N;i++)for(let j=0;j<N;j++){x.fillStyle=(i+j)%2?st.a:st.b;x.fillRect(i*B,j*B,B,B);x.fillStyle='rgba(255,255,255,.05)';x.fillRect(i*B,j*B,B,2)}
-x.fillStyle=vg;x.fillRect(0,0,360,360);
-// apple pulsing glow
+function draw(alpha,now){drawBG(now);
+// apple
 let pulse=1+Math.sin(now/180)*0.12,bob=Math.sin(now/300)*2,fx=food.x*B+10,fy=food.y*B+10+bob;
-x.shadowColor='#ff2222';x.shadowBlur=18;x.fillStyle='rgba(0,0,0,.5)';x.beginPath();x.ellipse(fx,food.y*B+17,8,3,0,0,7);x.fill();x.shadowBlur=0;
-let ag=x.createRadialGradient(fx-3,fy-4,2,fx,fy,11);ag.addColorStop(0,'#ffd0d0');ag.addColorStop(0.4,'#ff2d2d');ag.addColorStop(1,'#7a0000');x.fillStyle=ag;x.beginPath();x.arc(fx,fy,9*pulse,0,7);x.fill();x.fillStyle='rgba(255,255,255,.9)';x.beginPath();x.ellipse(fx-3,fy-4,3,2,-0.6,0,7);x.fill();x.strokeStyle='#5a3310';x.lineWidth=2;x.beginPath();x.moveTo(fx,fy-8);x.lineTo(fx+2,fy-12);x.stroke();x.fillStyle='#4ade80';x.beginPath();x.ellipse(fx+5,fy-11,4,2,0.5,0,7);x.fill();
-// smooth snake interpolated
-let sk=skins.find(s=>s.id===skinId);let pts=snake.map((s,i)=>{let p=prevSnake[Math.min(i,prevSnake.length-1)]||s;return{x:(p.x+(s.x-p.x)*alpha)*B+10,y:(p.y+(s.y-p.y)*alpha)*B+10}});
-// glow trail line
-x.strokeStyle=sk.color;x.globalAlpha=0.35;x.lineWidth=16;x.lineCap='round';x.lineJoin='round';x.beginPath();pts.forEach((p,i)=>i?x.lineTo(p.x,p.y):x.moveTo(p.x,p.y));x.stroke();x.globalAlpha=1;
-for(let idx=pts.length-1;idx>=0;idx--){ball(pts[idx].x,pts[idx].y,idx===0?11:Math.max(5.5,10-idx*0.25),sk)}
-let hx=pts[0].x,hy=pts[0].y-2;[[dir.y*4,-dir.x*4],[-dir.y*4,dir.x*4]].forEach(o=>{let ex=hx+o[0]+dir.x*3,ey=hy+o[1]+dir.y*3;x.fillStyle='#fff';x.beginPath();x.arc(ex,ey,4.2,0,7);x.fill();x.fillStyle='#000';x.beginPath();x.arc(ex+dir.x*1.6,ey+dir.y*1.6,2.1,0,7);x.fill();x.fillStyle='#fff';x.beginPath();x.arc(ex+dir.x*1.6-0.7,ey+dir.y*1.6-0.7,0.8,0,7);x.fill()});
-// particles
+x.fillStyle='rgba(0,0,0,.45)';x.beginPath();x.ellipse(fx,food.y*B+17,8,3,0,0,7);x.fill();
+x.shadowColor='#ff2222';x.shadowBlur=16;let ag=x.createRadialGradient(fx-3,fy-4,2,fx,fy,11);ag.addColorStop(0,'#ffd0d0');ag.addColorStop(0.4,'#ff2d2d');ag.addColorStop(1,'#7a0000');x.fillStyle=ag;x.beginPath();x.arc(fx,fy,9*pulse,0,7);x.fill();x.shadowBlur=0;
+x.fillStyle='rgba(255,255,255,.9)';x.beginPath();x.ellipse(fx-3,fy-4,3,2,-0.6,0,7);x.fill();x.strokeStyle='#5a3310';x.lineWidth=2;x.beginPath();x.moveTo(fx,fy-8);x.lineTo(fx+2,fy-12);x.stroke();x.fillStyle='#2e9e3e';x.beginPath();x.ellipse(fx+5,fy-11,4.5,2.2,0.5,0,7);x.fill();
+drawSnake(alpha,now);
 particles=particles.filter(p=>p.life>0);particles.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=0.08;p.life-=0.03;x.globalAlpha=Math.max(0,p.life);x.fillStyle=p.col;x.beginPath();x.arc(p.x,p.y,3*p.life+1,0,7);x.fill()});x.globalAlpha=1;
-// floaters
 floaters=floaters.filter(f=>f.life>0);floaters.forEach(f=>{f.y-=0.7;f.life-=0.02;x.globalAlpha=Math.max(0,f.life);x.fillStyle='#facc15';x.font='bold 16px Arial';x.textAlign='center';x.fillText(f.txt,f.x,f.y)});x.globalAlpha=1;
 if(bannerTime>0){if(bannerTime<9000)bannerTime--;x.fillStyle='rgba(0,0,0,.6)';x.fillRect(25,155,310,46);x.fillStyle=banner.includes('GAME OVER')?'#ff4444':'#7CFC00';x.font='bold 17px Arial';x.textAlign='center';x.fillText(banner,180,184);if(dead){x.fillStyle='#fff';x.font='bold 12px Arial';x.fillText('TAP BOARD OR PRESS PLAY TO RESTART',180,230)}}
-if(!playing&&!dead){x.fillStyle='rgba(0,0,0,.25)';x.fillRect(0,0,360,20);x.fillStyle='#fff';x.font='bold 12px Arial';x.textAlign='center';x.fillText('PRESS ▶ PLAY BELOW TO START',180,14)}}
+if(!playing&&!dead){x.fillStyle='rgba(0,0,0,.3)';x.fillRect(0,0,360,20);x.fillStyle='#fff';x.font='bold 12px Arial';x.textAlign='center';x.fillText('PRESS ▶ PLAY BELOW TO START',180,14)}}
 reset();ui();shopRender();raf=requestAnimationFrame(loop);
 </script>
 </body>
